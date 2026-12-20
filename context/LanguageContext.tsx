@@ -70,13 +70,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!mounted) return;
-    localStorage.setItem('language', language);
     document.documentElement.lang = language;
     const tr = getTranslations(language);
     document.title = tr['site.title'] ?? FALLBACK_TITLE;
   }, [language, mounted]);
 
+  // Only an explicit choice is remembered; otherwise the browser language is used on each visit.
   const setLanguage = useCallback((lang: Language) => {
+    localStorage.setItem('language', lang);
     setLanguageState(lang);
   }, []);
 

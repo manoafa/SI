@@ -16,6 +16,7 @@ const CLIENTS = [
   { name: 'Tsiky Solidarité', href: 'https://tsikysolidarite.org/', logo: '/client/TsikySolidarite.png' },
   { name: 'Rebuild & Restore Madagascar', href: 'https://rnr.mg/', logo: '/client/RnR.png' },
   { name: 'Radio Madagasikara ho an’i Kristy', href: 'https://rmk.mg/', logo: '/client/RMK.png' },
+  { name: 'Owazis', href: 'https://owazis.com/', logo: '/client/owazis.png', zoom: 1.7 },
 ]
 
 /** Seconds for one full lap of the logo strip. */
@@ -150,9 +151,9 @@ export default function ClientLogos() {
                   draggable={false}
                   tabIndex={i >= CLIENTS.length ? -1 : undefined}
                   title={c.name}
-                  className="flex h-28 w-56 items-center justify-center rounded-3xl border border-line bg-white px-6 shadow-lg transition duration-300 hover:-translate-y-1.5 hover:scale-105 hover:border-amber hover:shadow-2xl sm:h-32 sm:w-64"
+                  className="flex h-28 w-56 items-center overflow-hidden justify-center rounded-3xl border border-line bg-white px-6 shadow-lg transition duration-300 hover:-translate-y-1.5 hover:scale-105 hover:border-amber hover:shadow-2xl sm:h-32 sm:w-64"
                 >
-                  <span className="relative h-16 w-full sm:h-20">
+                  <span className="relative h-16 w-full sm:h-20" style={'zoom' in c ? { transform: `scale(${c.zoom})` } : undefined}>
                     <Image src={c.logo} alt={c.name} fill sizes="256px" draggable={false} className="pointer-events-none object-contain" />
                   </span>
                 </a>

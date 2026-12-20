@@ -93,11 +93,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`dark ${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
-        {/* Apply the saved theme before paint, so there is no flash. */}
+        {/* Apply the saved or browser theme before paint (dark if none), so there is no flash. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('theme');var d=document.documentElement;if(t==='light')d.classList.remove('dark');if(sessionStorage.getItem('intro'))d.classList.add('intro-seen')}catch(e){}",
+              "try{var t=localStorage.getItem('theme');var d=document.documentElement;if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(t==='light')d.classList.remove('dark');if(sessionStorage.getItem('intro'))d.classList.add('intro-seen')}catch(e){}",
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

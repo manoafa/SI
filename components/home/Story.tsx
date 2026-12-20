@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Zap } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { useTheme } from '@/context/ThemeContext'
 import { useModals } from '@/context/ModalContext'
@@ -20,7 +19,6 @@ export default function Story() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engine = useRef<any>(null)
   const [active, setActive] = useState(0)
-  const [loadText, setLoadText] = useState('')
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -58,11 +56,6 @@ export default function Story() {
     })
     if (storyRef.current) io.observe(storyRef.current)
 
-    const nav = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
-    const ms = nav?.domContentLoadedEventEnd ?? 0
-    // Only brag when it is true: hide the badge if this visit took 3 seconds or more.
-    setLoadText(ms > 0 && ms < 3000 ? `${(ms / 1000).toFixed(2)} s` : ms >= 3000 ? 'slow' : '')
-
     return () => {
       e.destroy()
       io.disconnect()
@@ -82,14 +75,6 @@ export default function Story() {
     e.pointer((ev.clientX - r.left) / r.width - 0.5, (ev.clientY - r.top) / r.height - 0.5, ev.clientX - cr.left, ev.clientY - cr.top)
   }, [])
   const onLeave = useCallback(() => engine.current?.pointer(0, 0, -9999, -9999), [])
-
-  const goStage = (i: number) => {
-    const el = storyRef.current
-    if (!el) return
-    const top = el.getBoundingClientRect().top + window.scrollY
-    const span = el.offsetHeight - window.innerHeight
-    window.scrollTo({ top: top + (span * i) / 4 + 2, behavior: 'smooth' })
-  }
 
   const show = (i: number) => ({
     opacity: active === i ? 1 : 0,
@@ -128,30 +113,12 @@ export default function Story() {
               </div>
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className={`col-start-1 row-start-1 flex flex-col gap-3 lg:gap-5 ${fade}`} style={show(i)} aria-hidden={active !== i}>
-                  <span className="display text-xl text-amber-ink lg:text-2xl">0{i} / 04</span>
                   <h2 className="display text-[clamp(36px,5.2vw,76px)] leading-none">{t(`h.st.${i}.t`)}</h2>
                   <p className="max-w-[29em] text-[clamp(15px,1.3vw,19px)] text-muted">{t(`h.st.${i}.b`)}</p>
                 </div>
               ))}
             </div>
 
-            <div className="flex max-w-[460px] flex-col gap-1">
-              <div className="relative h-0.5 rounded bg-line">
-                <div className="absolute inset-y-0 left-0 rounded bg-amber transition-[width] duration-500" style={{ width: `${(active / 4) * 100}%` }} />
-              </div>
-              <div className="flex justify-between">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => goStage(i)}
-                    className={`min-h-[44px] px-0.5 text-xs font-bold transition-colors ${active === i ? 'text-amber-ink' : active > i ? 'text-ink' : 'text-faint'}`}
-                  >
-                    {t(`h.rail.${i}`)}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
 
           <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-1 lg:flex-none">
@@ -162,14 +129,6 @@ export default function Story() {
           </div>
         </div>
 
-        {loadText !== 'slow' && (
-        <div className="absolute bottom-4 left-6 hidden items-center gap-2.5 rounded-full border border-line bg-bg2/75 px-3.5 py-2 text-[13px] text-muted backdrop-blur sm:flex">
-          <Zap className="h-4 w-4 text-amber" aria-hidden />
-          <span>
-            {t('h.speed.a')} <strong className="text-ink">{loadText || t('h.speed.fast')}</strong>. {t('h.speed.b')}
-          </span>
-        </div>
-        )}
       </div>
     </section>
   )

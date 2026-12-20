@@ -23,8 +23,8 @@ function readStoredTheme(): Theme {
   if (typeof window === 'undefined') return 'dark';
   const saved = localStorage.getItem('theme');
   if (saved === 'dark' || saved === 'light') return saved;
-  // The brand is dark-first; visitors can switch to light and it is remembered.
-  return 'dark';
+  // Follow the visitor's browser/OS setting; dark when it states no light preference.
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
 function applyThemeClass(theme: Theme) {
@@ -45,15 +45,30 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!mounted) return;
     applyThemeClass(theme);
-    localStorage.setItem('theme', theme);
   }, [theme, mounted]);
 
+  // Until the visitor picks a theme, keep following the browser/OS setting live.
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = () => {
+      if (!localStorage.getItem('theme')) setThemeState(mq.matches ? 'light' : 'dark');
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Only an explicit choice is remembered.
   const setTheme = useCallback((next: Theme) => {
+    localStorage.setItem('theme', next);
     setThemeState(next);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setThemeState((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', next);
+      return next;
+    });
   }, []);
 
   return (

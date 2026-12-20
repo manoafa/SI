@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Mail, MessageCircle, ArrowUp } from 'lucide-react'
+import { Mail, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { useModals } from '@/context/ModalContext'
 
@@ -227,20 +227,19 @@ export function Contact() {
 
 export function Footer() {
   const { t } = useLanguage()
-  const { openTraining, openLegal } = useModals()
+  const { openLegal } = useModals()
   const link = 'font-medium text-muted underline-offset-4 hover:text-ink hover:underline'
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 pb-9 pt-7 text-sm text-faint sm:px-6">
-        <span>{t('h.ft.line')}</span>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <button type="button" onClick={openTraining} className={link}>{t('h.nav.training')}</button>
+        <span className="flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="S.Innovation" width={22} height={24} className="h-6 w-[22px] object-contain" />
+          {t('footer.copyright').replace('{year}', String(new Date().getFullYear()))}
+        </span>
+        <nav aria-label="Legal" className="flex items-center gap-5">
           <button type="button" onClick={() => openLegal('privacy')} className={link}>{t('footer.privacy')}</button>
           <button type="button" onClick={() => openLegal('terms')} className={link}>{t('footer.terms')}</button>
-          <span>{t('footer.copyright').replace('{year}', String(new Date().getFullYear()))}</span>
-          <a href="#top" aria-label={t('h.ft.top')} className="flex h-10 w-10 items-center justify-center rounded-full border border-line hover:border-amber hover:text-ink">
-            <ArrowUp className="h-4 w-4" />
-          </a>
         </nav>
       </div>
     </footer>
