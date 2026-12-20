@@ -2,42 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme tokens (RGB triplets so Tailwind can add opacity). Dark is the brand default. */
+:root {
+  --bg: 250 246 240;
+  --bg2: 255 252 247;
+  --panel: 241 234 224;
+  --line: 224 214 201;
+  --ink: 27 22 32;
+  --muted: 84 76 92;
+  --faint: 122 114 128;
+  --amber: 242 169 59;
+  --amber-ink: 168 96 10;
+  --gold: 150 92 14;
+  --on-amber: 27 18 6;
+  --glow: 242 169 59;
+}
+.dark {
+  --bg: 14 12 16;
+  --bg2: 23 19 27;
+  --panel: 30 24 36;
+  --line: 46 40 52;
+  --ink: 244 238 230;
+  --muted: 207 199 210;
+  --faint: 163 156 168;
+  --amber: 242 169 59;
+  --amber-ink: 242 169 59;
+  --gold: 255 217 160;
+  --on-amber: 27 18 6;
+  --glow: 242 169 59;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  
   body {
-    @apply bg-gray-50 text-gray-900 transition-colors duration-200 dark:bg-gray-950 dark:text-gray-100;
+    @apply bg-bg text-ink antialiased transition-colors duration-300;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--amber));
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: rgb(var(--amber) / 0.35);
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  .display {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
-  
-  .btn-secondary {
-    @apply bg-white hover:bg-gray-50 text-primary-600 font-semibold py-3 px-6 rounded-lg border-2 border-primary-600 transition-all duration-300 transform hover:scale-105;
+  .btn-amber {
+    @apply inline-flex items-center justify-center rounded-full bg-amber px-6 py-3.5 font-bold text-on-amber transition-transform duration-300 hover:scale-[1.03];
+    box-shadow: 0 12px 40px rgb(var(--glow) / 0.28);
   }
-  
-  .card {
-    @apply bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 dark:bg-gray-900 dark:shadow-gray-900/40 dark:border dark:border-gray-800;
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-line px-6 py-3.5 font-semibold text-ink transition-colors duration-300 hover:border-amber;
   }
-  
-  .gradient-bg {
-    @apply bg-gradient-to-br from-primary-800 via-primary-900 to-secondary-700;
-  }
-  
-  .text-gradient {
-    @apply bg-gradient-to-r from-secondary-500 to-accent-500 bg-clip-text text-transparent;
-  }
-
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+  .lift {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.45s;
+  }
+  .lift:hover {
+    transform: translateY(-8px);
+    border-color: rgb(var(--amber));
+  }
+  .shine-text {
+    background: linear-gradient(100deg, #b8741f 20%, #ffe7bf 45%, #f2a93b 55%, #b8741f 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 1.6s ease-out both;
+  }
+}
+
+.intro-seen .intro { display: none; }
+
+@keyframes pop {
+  0% { transform: scale(1.6); opacity: 0; filter: blur(12px); }
+  35% { transform: scale(1); opacity: 1; filter: blur(0); }
+  80% { opacity: 1; }
+  100% { transform: scale(0.86); opacity: 0; }
+}
+@keyframes ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1131; } }
+@keyframes shine { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes drift { 0%, 100% { transform: translate(-12%, -8%); } 50% { transform: translate(10%, 6%); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-7px); }
+  50% { transform: translateY(0); }
+  65% { transform: translateY(-3px); }
+  80% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

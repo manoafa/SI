@@ -23,9 +23,9 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined,
 );
 
-const FALLBACK_TITLE = 'S.Innovation — Digital Solutions & Professional Training';
+const FALLBACK_TITLE = 'S.Innovation | Fast, animated websites for brands, schools and nonprofits';
 
-const SUPPORTED: readonly Language[] = ['en', 'fr', 'mg', 'ko', 'ru'];
+const SUPPORTED: readonly Language[] = ['en', 'fr', 'mg', 'ko'];
 
 function isSupportedLanguage(value: string): value is Language {
   return (SUPPORTED as readonly string[]).includes(value);

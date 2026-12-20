@@ -1,21 +1,32 @@
-import Header from '@/components/Header'
-import HeroSection from '@/components/HeroSection'
-import ServicesSection from '@/components/ServicesSection'
-import AboutSection from '@/components/AboutSection'
-import ClientsSection from '@/components/ClientsSection'
-import ContactSection from '@/components/ContactSection'
-import Footer from '@/components/Footer'
+import Intro from '@/components/home/Intro'
+import Nav from '@/components/home/Nav'
+import Story from '@/components/home/Story'
+import Work from '@/components/home/Work'
+import Testimonials from '@/components/home/Testimonials'
+import ClientLogos from '@/components/home/ClientLogos'
+import Found from '@/components/home/Found'
+import { Stats, Training, Preview, Faq, Contact, Footer } from '@/components/home/Sections'
+import Modals from '@/components/modals/Modals'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Header />
-      <HeroSection />
-      <ServicesSection />
-      <AboutSection />
-      <ClientsSection />
-      <ContactSection />
+    <>
+      <Intro />
+      <Nav />
+      <main>
+        <Story />
+        <Stats />
+        <Work />
+        <Testimonials />
+        <ClientLogos />
+        <Found />
+        <Training />
+        <Preview />
+        <Faq />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+      <Modals />
+    </>
   )
 }
