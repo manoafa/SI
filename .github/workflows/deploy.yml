@@ -1,0 +1,87 @@
+# Every push: build the site, so a broken build shows up as a red cross on GitHub.
+# Push to master: also copy the static files (out/) to the VPS, in /var/www/sinnov.info.
+#
+# Settings needed in GitHub (Settings > Secrets and variables > Actions):
+#   Secret   VPS_SSH_KEY      private key used only for deploys
+#   Variable VPS_KNOWN_HOSTS  the server's public host key (output of ssh-keyscan)
+#   Variable VPS_USER, VPS_HOST, VPS_PORT  optional, default to deploy, sinnov.info, 22
+#
+# On the server, the key is locked to the web folder with rrsync, which is why the
+# destination below is "./": it means /var/www/sinnov.info and nothing else is reachable.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time per branch, never interrupting a copy halfway.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Copy to the VPS
+        if: github.ref == 'refs/heads/master'
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
+          VPS_USER: ${{ vars.VPS_USER || 'deploy' }}
+          VPS_HOST: ${{ vars.VPS_HOST || 'sinnov.info' }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::Add the secret VPS_SSH_KEY and the variable VPS_KNOWN_HOSTS in the repository settings."
+            exit 1
+          fi
+          test -s out/index.html
+          echo "$GITHUB_SHA" > out/version.txt
+          chmod -R u=rwX,go=rX out
+
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/deploy_known_hosts
+          export RSYNC_RSH="ssh -p $VPS_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/deploy_known_hosts"
+
+          # Scripts and styles first, then the pages that use them, so visitors never get
+          # a page whose files haven't arrived. Nothing is deleted on the server.
+          rsync -rlptz out/_next "$VPS_USER@$VPS_HOST:./"
+          rsync -rlptz --exclude=/_next out/ "$VPS_USER@$VPS_HOST:./"
+
+      - name: Delete the key from the runner
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+      - name: Check that the live site is this version
+        if: github.ref == 'refs/heads/master'
+        run: |
+          live=$(curl -fsS --retry 5 --retry-all-errors --max-time 20 "https://sinnov.info/version.txt?v=$GITHUB_SHA" | head -c 100)
+          if [ "$live" != "$GITHUB_SHA" ]; then
+            echo "::error::The files were copied, but https://sinnov.info doesn't serve this version. Check the nginx root folder."
+            exit 1
+          fi
+          echo "Live: $GITHUB_SHA"

@@ -103,7 +103,7 @@ export default function ClientLogos() {
   return (
     <section aria-labelledby="trust" className="py-16">
       <div className="mx-auto mb-10 flex max-w-[1360px] flex-wrap items-end justify-between gap-4 px-5 sm:px-6">
-        <h2 id="trust" className="display max-w-[16em] text-[clamp(34px,4.4vw,64px)] leading-[1.02]">{t('h.logos.title')}</h2>
+        <h2 data-trail="text" id="trust" className="display max-w-[16em] text-[clamp(34px,4.4vw,64px)] leading-[1.02]">{t('h.logos.title')}</h2>
         <p className="text-faint">{t('h.logos.lead')}</p>
       </div>
 

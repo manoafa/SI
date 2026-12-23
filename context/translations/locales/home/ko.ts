@@ -169,7 +169,7 @@ export const homeKo: Record<string, string> = {
 
   'h.ct.h2a': '단 3초.',
   'h.ct.h2b': '그 시간을 여러분의 것으로 만들어요.',
-  'h.ct.lead': '24시간 이내에 영어 또는 프랑스어로 답변드립니다.',
+  'h.ct.lead': '24시간 이내에 답변드립니다.',
   'h.ct.cta': '무료 미리보기 받기',
   'h.ct.or': '또는 직접 연락하세요',
   'h.ct.email': '이메일 보내기',

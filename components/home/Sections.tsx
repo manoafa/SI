@@ -46,10 +46,11 @@ export function Stats() {
   ]
   return (
     <section aria-label={t('h.stats.aria')} className="border-y border-line">
-      <div ref={ref} className="mx-auto grid max-w-[1360px] grid-cols-2 gap-7 px-5 py-12 sm:px-6 md:grid-cols-4">
+      {/* The amber trail sweeps this row in a figure eight as it passes (data-trail="infinity"). */}
+      <div ref={ref} data-trail="infinity" className="mx-auto grid max-w-[1360px] grid-cols-2 gap-x-7 gap-y-10 px-5 py-16 sm:px-6 md:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.l} className="flex flex-col">
-            <span className="display text-[clamp(48px,5vw,72px)] leading-none text-gold">{s.v}</span>
+          <div key={s.l} className="flex flex-col items-start">
+            <span className="display text-[clamp(52px,6vw,96px)] leading-none text-gold">{s.v}</span>
             <span className="text-[15px] text-faint">{s.l}</span>
           </div>
         ))}
@@ -68,7 +69,7 @@ export function Training() {
       style={{ background: 'radial-gradient(900px 500px at 15% 50%, rgba(142,155,255,0.08), transparent 70%)' }}
     >
       <div className="mx-auto grid max-w-[1360px] items-center gap-14 px-5 py-24 sm:px-6 lg:grid-cols-2">
-        <div aria-hidden className="display flex flex-col text-[clamp(84px,10vw,156px)] leading-[0.92]">
+        <div aria-hidden data-trail="snake" className="display flex flex-col items-start text-[clamp(84px,10vw,156px)] leading-[0.92]">
           <span>{t('h.tr.w1')}</span>
           <em className="pl-[0.4em] text-amber-ink">{t('h.tr.w2')}</em>
           <span className="pl-[0.8em] text-gold">{t('h.tr.w3')}</span>
@@ -121,6 +122,7 @@ export function Preview() {
             <button
               type="button"
               onClick={() => openContact('web')}
+              data-trail="box"
               className="mt-1.5 inline-flex rounded-full bg-[#1B1206] px-7 py-4 font-bold text-[#F4EEE6] transition-transform hover:scale-[1.03]"
             >
               {t('h.pv.cta')}
@@ -200,6 +202,7 @@ export function Contact() {
           ref={magnet}
           type="button"
           onClick={() => openContact('')}
+          data-trail="box"
           className="flex h-44 w-44 items-center justify-center rounded-full bg-amber px-6 text-center font-extrabold leading-snug text-on-amber shadow-[0_20px_60px_rgb(var(--glow)/0.35)] transition-transform duration-200"
         >
           {t('h.ct.cta')}

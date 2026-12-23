@@ -36,7 +36,7 @@ export default function Work() {
   return (
     <section id="work" className="mx-auto flex max-w-[1360px] scroll-mt-20 flex-col gap-10 px-5 pb-16 pt-24 sm:px-6 lg:pt-32">
       <div className="flex flex-wrap items-end justify-between gap-5">
-        <h2 className="display max-w-[12em] text-[clamp(40px,5.2vw,76px)] leading-none">
+        <h2 data-trail="text" className="display max-w-[12em] text-[clamp(40px,5.2vw,76px)] leading-none">
           {t('h.work.h2a')}
           <br />
           <em className="text-amber-ink">{t('h.work.h2b')}</em>

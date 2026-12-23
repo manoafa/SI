@@ -169,7 +169,7 @@ export const homeMg: Record<string, string> = {
 
   'h.ct.h2a': 'Segondra telo.',
   'h.ct.h2b': 'Andao hataontsika anao izany.',
-  'h.ct.lead': 'Mamaly anatin’ny 24 ora izahay, amin’ny teny anglisy na frantsay.',
+  'h.ct.lead': 'Mamaly anatin’ny 24 ora izahay.',
   'h.ct.cta': 'Omeo ahy ny topi-maso maimaim-poana',
   'h.ct.or': 'Na mifandraisa mivantana aminay',
   'h.ct.email': 'Alefaso email izahay',

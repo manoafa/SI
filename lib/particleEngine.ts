@@ -130,7 +130,7 @@ export class ParticleEngine {
     const tilts = [0.05, 0.42, 0.05, 0.12, 0.05];
     const ry = (this.reduced ? 0.25 : Math.sin(this.time * 0.6) * 0.5) + this.mx * 0.6, rx = tilts[k] + (tilts[k + 1] - tilts[k]) * t + this.my * 0.35;
     const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-    const S = w * 0.36, ox = w / 2, oy = w / 2, size = w < 500 ? 1.4 : 1.7;
+    const S = w * 0.36, ox = w / 2, oy = w / 2, size = w < 260 ? 1.1 : w < 500 ? 1.4 : 1.7;
     const pos = this.pos, off = this.off, mpx = this.mpx, mpy = this.mpy, pal = this.pal, ease = this.reduced ? 1 : 0.14;
     for (let i = 0; i < N; i++) {
       const j = i * 3;

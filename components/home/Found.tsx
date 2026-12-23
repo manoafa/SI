@@ -45,7 +45,7 @@ export default function Found() {
   return (
     <section id="found" className="mx-auto grid max-w-[1360px] items-center gap-14 px-5 py-24 sm:px-6 lg:grid-cols-2">
       <div className="flex flex-col gap-6">
-        <h2 className="display text-[clamp(40px,5.2vw,76px)] leading-none">
+        <h2 data-trail="text" className="display text-[clamp(40px,5.2vw,76px)] leading-none">
           {t('h.found.h2a')}
           <br />
           <em className="text-amber-ink">{t('h.found.h2b')}</em>

@@ -169,7 +169,7 @@ export const homeEn: Record<string, string> = {
 
   'h.ct.h2a': 'Three seconds.',
   'h.ct.h2b': 'Let’s make them yours.',
-  'h.ct.lead': 'We answer within 24 hours, in English or French.',
+  'h.ct.lead': 'We answer within 24 hours.',
   'h.ct.cta': 'Get my free preview',
   'h.ct.or': 'Or reach us directly',
   'h.ct.email': 'Email us',

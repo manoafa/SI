@@ -6,6 +6,7 @@ import Testimonials from '@/components/home/Testimonials'
 import ClientLogos from '@/components/home/ClientLogos'
 import Found from '@/components/home/Found'
 import { Stats, Training, Preview, Faq, Contact, Footer } from '@/components/home/Sections'
+import Trail from '@/components/home/Trail'
 import Modals from '@/components/modals/Modals'
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
         <Faq />
         <Contact />
       </main>
+      <Trail />
       <Footer />
       <Modals />
     </>

@@ -115,3 +115,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Elements the amber trail is circling (components/home/Trail.tsx). `scale` composes with any inline transform. */
+[data-trail]:not([data-trail="source"]):not([data-trail="infinity"]) { transition: scale 0.5s cubic-bezier(.2,.8,.2,1), filter 0.5s, opacity 0.5s, transform 0.2s, background-color 0.2s, color 0.2s; }
+.trail-on { scale: 1.06; filter: drop-shadow(0 0 18px rgb(var(--glow) / 0.45)); }

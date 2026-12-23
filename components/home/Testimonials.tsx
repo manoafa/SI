@@ -13,7 +13,7 @@ export default function Testimonials() {
   const { t } = useLanguage()
   return (
     <section aria-labelledby="say" className="mx-auto flex max-w-[1360px] flex-col gap-10 px-5 py-16 sm:px-6">
-      <h2 id="say" className="display text-[clamp(40px,5.2vw,76px)] leading-none">
+      <h2 data-trail="text" id="say" className="display text-[clamp(40px,5.2vw,76px)] leading-none">
         {t('h.say.h2a')}
         <br />
         <em className="text-amber-ink">{t('h.say.h2b')}</em>
